@@ -2,9 +2,11 @@ name: woosignal_woocommerce_example
 description: Demonstrates how to use the woosignal plugin.
 
 environment:
-  sdk: '>=2.19.0 <4.0.0'
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
+  material_ui: ^1.11.0
   woosignal:
     path: ../
   flutter:
