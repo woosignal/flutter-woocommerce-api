@@ -43,6 +43,7 @@ export 'package:woosignal/models/response/tax_rate.dart';
 export 'package:woosignal/models/response/top_seller_report.dart'
     hide Links, About;
 export 'package:woosignal/models/response/woosignal_app.dart';
+export 'package:woosignal/models/response/paypal_checkout_response.dart';
 
 // Payload Models
 export 'package:woosignal/models/payload/order_wc.dart'
@@ -89,6 +90,7 @@ import 'package:woosignal/models/response/coupon_batch.dart';
 import 'package:woosignal/models/response/customer_batch.dart';
 import 'package:woosignal/models/response/reports.dart';
 import 'package:woosignal/models/response/woosignal_app.dart';
+import 'package:woosignal/models/response/paypal_checkout_response.dart';
 import 'package:woosignal/networking/api_provider.dart';
 import 'package:woosignal/models/response/product.dart';
 import 'package:woosignal/models/response/product_review.dart';
@@ -117,7 +119,7 @@ import 'package:encrypt/encrypt.dart';
 import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 
 /// WooSignal Package version
-const String _wooSignalVersion = "4.6.0";
+const String _wooSignalVersion = "4.7.0";
 
 class WooSignal {
   WooSignal._privateConstructor();
@@ -926,6 +928,43 @@ class WooSignal {
       path: "shipping/zones/$id",
       jsonResponse: (json) => ShippingZone.fromJson(json),
     );
+  }
+
+  /// Creates a PayPal payment for the store's PayPal account.
+  ///
+  /// WooSignal makes the PayPal call with the PayPal client ID and secret
+  /// saved for the store, so the secret never has to be in the app.
+  /// [transactions] are PayPal REST v1 transactions (`amount`, `description`,
+  /// `item_list`...). Open the response's `approvalUrl` for the buyer, then
+  /// call [payPalExecutePayment] when PayPal sends them to `returnUrl`.
+  Future<PayPalCheckoutResponse> payPalCreatePayment({
+    required List<Map<String, dynamic>> transactions,
+    String? noteToPayer,
+  }) async {
+    dynamic json = await _apiProvider.postWithErrorBody("/paypal/payment", {
+      "transactions": transactions,
+      if (noteToPayer != null) "note_to_payer": noteToPayer,
+    });
+    PayPalCheckoutResponse response = PayPalCheckoutResponse.fromJson(json);
+    _printLog(response.toString());
+    return response;
+  }
+
+  /// Executes the PayPal payment [paymentId] once the buyer has approved it.
+  ///
+  /// [payerId] is the `PayerID` query parameter PayPal adds to the return URL.
+  /// The response's `saleId` is the transaction id to send with the order;
+  /// WooSignal checks the sale with PayPal before it marks the order as paid.
+  Future<PayPalCheckoutResponse> payPalExecutePayment({
+    required String paymentId,
+    required String payerId,
+  }) async {
+    dynamic json = await _apiProvider.postWithErrorBody(
+        "/paypal/payment/${Uri.encodeComponent(paymentId)}/execute",
+        {"payer_id": payerId});
+    PayPalCheckoutResponse response = PayPalCheckoutResponse.fromJson(json);
+    _printLog(response.toString());
+    return response;
   }
 
   /// Creates a new payment intent
