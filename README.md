@@ -15,7 +15,7 @@ In your flutter project add the dependency:
 ``` dart 
 dependencies:
   ...
-  woosignal: ^4.7.1
+  woosignal: ^4.7.2
 ```
 
 ### Usage example #

@@ -60,7 +60,7 @@ export 'package:woosignal/models/self.dart';
 // Money Formatter
 export 'package:woosignal/money_formatter/money_formatter.dart';
 
-// Copyright (c) 2026, WooSignal Ltd.
+// Copyright (c) 2027, Mettic Ltd.
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms are permitted
@@ -119,7 +119,7 @@ import 'package:encrypt/encrypt.dart';
 import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 
 /// WooSignal Package version
-const String _wooSignalVersion = "4.7.1";
+const String _wooSignalVersion = "4.7.2";
 
 class WooSignal {
   WooSignal._privateConstructor();
