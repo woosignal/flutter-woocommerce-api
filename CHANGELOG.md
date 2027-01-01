@@ -1,3 +1,9 @@
+## [4.7.1] - 2027-01-01
+
+### Changed
+
+- Updated the license year to 2027
+
 ## [4.7.0] - 2026-12-14
 
 ### Added

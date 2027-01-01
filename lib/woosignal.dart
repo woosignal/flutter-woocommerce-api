@@ -119,7 +119,7 @@ import 'package:encrypt/encrypt.dart';
 import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 
 /// WooSignal Package version
-const String _wooSignalVersion = "4.7.0";
+const String _wooSignalVersion = "4.7.1";
 
 class WooSignal {
   WooSignal._privateConstructor();
